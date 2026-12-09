@@ -1,0 +1,6 @@
+@Habitually.API_HostAddress = http://localhost:5180
+
+GET {{Habitually.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
