@@ -1,0 +1,34 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f8faf9;
+}
+
+// Logo
+.logo {
+  color: #26734d;
+  font-size: 24px;
+
+  &:hover {
+    color: #1d593b;
+  }
+}
+
+// Navigation Links
+.navbar-nav {
+
+  .nav-link {
+    color: #647067;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #26734d;
+    }
+
+    &.active {
+      color: #26734d;
+      font-weight: 700;
+    }
+  }
+}
