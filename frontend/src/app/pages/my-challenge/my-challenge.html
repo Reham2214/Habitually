@@ -1,1 +1,281 @@
-<p>my-challenge works!</p>
+
+<div class="container-fluid py-4">
+
+  <!-- Page heading -->
+  <div class="mb-4">
+
+    <h2 class="fw-bold text-dark">
+      Create a challenge
+    </h2>
+
+    <p class="text-secondary">
+      A challenge is a commitment to follow your habits for a set time.
+    </p>
+
+  </div>
+
+
+  <form [formGroup]="challengeForm" (ngSubmit)="onSubmit()">
+
+    <div class="row g-4">
+
+      <!-- Challenge information -->
+      <div class="col-12 col-lg-8">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+          <div class="card-body p-4">
+
+            <!-- Challenge name -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Challenge name
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="name"
+                placeholder="Enter challenge name"
+                maxlength="150"
+              >
+
+              @if (
+                challengeForm.controls.name.touched &&
+                challengeForm.controls.name.invalid
+              ) {
+                <small class="text-danger">
+                  Please enter a challenge name (maximum 150 characters).
+                </small>
+              }
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Description (optional)
+              </label>
+
+              <textarea
+                class="form-control"
+                rows="3"
+                formControlName="description"
+                placeholder="Describe your challenge..."
+                maxlength="500"
+              ></textarea>
+
+            </div>
+
+
+            <!-- Start date -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Start date
+              </label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="startDate"
+              >
+
+              @if (
+                challengeForm.controls.startDate.touched &&
+                challengeForm.controls.startDate.invalid
+              ) {
+                <small class="text-danger">
+                  Please select a start date.
+                </small>
+              }
+
+            </div>
+
+
+            <!-- Duration -->
+            <div class="mb-4">
+
+              <label class="form-label fw-semibold">
+                Duration
+              </label>
+
+              <div class="d-flex flex-wrap gap-2">
+
+                @for (days of durations; track days) {
+
+                  <button
+                    type="button"
+                    class="btn rounded-pill"
+                    [class.btn-success]="
+                      !isCustomDuration &&
+                      challengeForm.controls.durationDays.value === days
+                    "
+                    [class.btn-light]="
+                      isCustomDuration ||
+                      challengeForm.controls.durationDays.value !== days
+                    "
+                    (click)="selectDuration(days)"
+                  >
+                    {{ days }} days
+                  </button>
+
+                }
+
+                <button
+                  type="button"
+                  class="btn rounded-pill"
+                  [class.btn-success]="isCustomDuration"
+                  [class.btn-light]="!isCustomDuration"
+                  (click)="selectCustomDuration()"
+                >
+                  Custom
+                </button>
+
+              </div>
+
+
+              @if (isCustomDuration) {
+
+                <div class="mt-3">
+
+                  <label class="form-label">
+                    Custom duration (days)
+                  </label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="durationDays"
+                    min="1"
+                    max="365"
+                  >
+
+                  @if (
+                    challengeForm.controls.durationDays.touched &&
+                    challengeForm.controls.durationDays.invalid
+                  ) {
+                    <small class="text-danger">
+                      Duration must be between 1 and 365 days.
+                    </small>
+                  }
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- End date preview -->
+            <div class="alert alert-light border rounded-3">
+
+              <span class="text-secondary">
+                Expected end date:
+              </span>
+
+              <strong class="ms-2">
+                {{ endDatePreview || 'Select a valid date and duration' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Review -->
+      <div class="col-12 col-lg-4">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+          <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+              Review
+            </h5>
+
+            <p class="text-secondary mb-2">
+              {{ challengeForm.controls.name.value || 'Challenge name' }}
+            </p>
+
+            <p class="small text-secondary">
+              {{ challengeForm.controls.durationDays.value }} days
+            </p>
+
+            <hr>
+
+            <div class="mb-3">
+
+              <small class="text-secondary d-block">
+                Start date
+              </small>
+
+              <strong>
+                {{ challengeForm.controls.startDate.value }}
+              </strong>
+
+            </div>
+
+            <div class="mb-4">
+
+              <small class="text-secondary d-block">
+                End date
+              </small>
+
+              <strong>
+                {{ endDatePreview || '-' }}
+              </strong>
+
+            </div>
+
+
+            @if (successMessage) {
+
+              <div class="alert alert-success">
+                {{ successMessage }}
+              </div>
+
+            }
+
+
+            @if (errorMessage) {
+
+              <div class="alert alert-danger">
+                {{ errorMessage }}
+              </div>
+
+            }
+
+
+            <button
+              type="submit"
+              class="btn btn-success w-100 rounded-pill py-2"
+              [disabled]="isSaving"
+            >
+
+              @if (isSaving) {
+                Saving...
+              } @else {
+                Start challenge
+              }
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>
