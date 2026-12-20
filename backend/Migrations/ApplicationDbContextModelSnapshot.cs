@@ -140,12 +140,63 @@ namespace Habitually.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("type")
+                    b.Property<int>("Type")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.ToTable("Habits");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsPredefined = true,
+                            Name = "Read a book",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsPredefined = true,
+                            Name = "Exercise",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsPredefined = true,
+                            Name = "Drink 2L of water",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsPredefined = true,
+                            Name = "Wake up at 6 AM",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsPredefined = true,
+                            Name = "Excessive social media",
+                            Type = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsPredefined = true,
+                            Name = "Eating junk food",
+                            Type = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsPredefined = true,
+                            Name = "Staying up late",
+                            Type = 2
+                        });
                 });
 
             modelBuilder.Entity("Habitually.API.Models.ChallengeDayReview", b =>

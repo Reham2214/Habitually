@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -7,6 +7,7 @@ import {
 } from '@angular/forms';
 
 import { ChallengeService } from '../../services/challenge.service';
+import { HabitService, HabitResponse } from '../../services/habit.service';
 
 @Component({
   selector: 'app-my-challenge',
@@ -14,10 +15,14 @@ import { ChallengeService } from '../../services/challenge.service';
   imports: [ReactiveFormsModule],
   templateUrl: './my-challenge.html'
 })
-export class MyChallenge {
+export class MyChallenge implements OnInit {
 
   private fb = inject(FormBuilder);
   private challengeService = inject(ChallengeService);
+  private habitService = inject(HabitService);
+  private cdr = inject(ChangeDetectorRef);
+
+  habits : HabitResponse[] =[];
 
   durations = [7, 14, 30, 60, 90];
 
@@ -53,6 +58,29 @@ export class MyChallenge {
 
   });
 
+  ngOnInit(): void {
+    this.loadHabits();
+  }
+
+  loadHabits(): void {
+    this.habitService.getPredefinedHabits().subscribe({
+      next: (data) => {
+        this.habits = data;
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.error('Error loading habits:', error);
+      }
+    });
+  }
+
+  get buildHabits() : HabitResponse[]{
+    return this.habits.filter(h => h.type === 1)
+  }
+
+  get avoidHabits() : HabitResponse[]{
+    return this.habits.filter(h => h.type === 2)
+  }
 
   // Get today's date in YYYY-MM-DD format
   private getTodayDate(): string {
