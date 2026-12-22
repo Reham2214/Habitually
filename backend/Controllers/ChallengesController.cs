@@ -4,6 +4,7 @@ using Habitually.API.DTOs;
 using Habitually.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Habitually.API.Enums;
 
 namespace Habitually.API.Controllers;
 
@@ -36,6 +37,17 @@ public class ChallengesController : ControllerBase
             CreatedAt = DateTime.Now,
         };
         _context.Challenges.Add(challenge);
+        await _context.SaveChangesAsync();
+
+        var selectedHabitIds = request.HabitsToFollow.Concat(request.HabitsToAvoid).Distinct().ToList();
+        var challengeHabits = selectedHabitIds.Select( habitId =>
+            new ChallengeHabit
+            {
+                ChallengeId = challenge.Id,
+                HabitId = habitId
+            }
+        ).ToList();
+        _context.ChallengeHabits.AddRange(challengeHabits);
         await _context.SaveChangesAsync();
 
         var response = new ChallengeResponse

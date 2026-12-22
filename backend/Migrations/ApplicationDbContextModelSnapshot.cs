@@ -83,9 +83,6 @@ namespace Habitually.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ChallangeId")
-                        .HasColumnType("int");
-
                     b.Property<int>("ChallengeId")
                         .HasColumnType("int");
 

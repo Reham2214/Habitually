@@ -23,6 +23,8 @@ export class MyChallenge implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   habits : HabitResponse[] =[];
+  habitsToFollow: number[] = [];
+  habitsToAvoid: number[] = [];
 
   durations = [7, 14, 30, 60, 90];
 
@@ -72,6 +74,21 @@ export class MyChallenge implements OnInit {
         console.error('Error loading habits:', error);
       }
     });
+  }
+
+  toggleHabit(habitId: number, isBuild: boolean, event: Event) : void{
+    const isChecked = (event.target as HTMLInputElement).checked;
+    const selectedHabits = isBuild ? this.habitsToFollow : this.habitsToAvoid;
+    
+    if(isChecked){
+        selectedHabits.push(habitId)
+    }
+    else{
+      const index = selectedHabits.indexOf(habitId)
+      if (index !== -1) {
+      selectedHabits.splice(index, 1);
+      }
+    }
   }
 
   get buildHabits() : HabitResponse[]{
@@ -170,7 +187,9 @@ export class MyChallenge implements OnInit {
       name: formValue.name!.trim(),
       description: formValue.description?.trim() || null,
       startDate: formValue.startDate!,
-      durationDays: Number(formValue.durationDays)
+      durationDays: Number(formValue.durationDays),
+      habitsToFollow: this.habitsToFollow,
+      habitsToAvoid: this.habitsToAvoid
     };
 
     this.isSaving = true;
@@ -192,6 +211,8 @@ export class MyChallenge implements OnInit {
         });
 
         this.isCustomDuration = false;
+        this.habitsToFollow = [];
+        this.habitsToAvoid = [];
 
       },
 

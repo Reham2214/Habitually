@@ -14,4 +14,8 @@ public class CreateChallengeRequest
 
     [Range(1, 365)]
     public int DurationDays { get; set; }
+
+    public List<int> HabitsToFollow { get; set; } = [];
+    public List<int> HabitsToAvoid  { get; set; } = [];
+
 }

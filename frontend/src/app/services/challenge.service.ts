@@ -8,6 +8,8 @@ export interface CreateChallengeRequest {
   description: string | null;
   startDate: string;
   durationDays: number;
+  habitsToFollow: number[];
+  habitsToAvoid: number[];
 }
 
 export interface ChallengeResponse {
