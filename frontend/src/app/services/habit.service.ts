@@ -7,7 +7,10 @@ export interface HabitResponse {
   name: string;
   type: number;
 }
-
+export interface CreateCustomHabitRequest {
+  name: string;
+  type: number;
+}
 @Injectable({
     providedIn: 'root'
 })
@@ -20,6 +23,12 @@ export class HabitService {
     getPredefinedHabits() : Observable<HabitResponse[]>{
         return this.http.get<HabitResponse[]>(
             `${this.apiUrl}/predefined`
+        )
+    }
+
+    createCustomHabit(request: CreateCustomHabitRequest) : Observable<HabitResponse>{
+        return this.http.post<HabitResponse>(
+            `${this.apiUrl}/custom`, request
         )
     }
 }

@@ -26,6 +26,8 @@ export class MyChallenge implements OnInit {
   habitsToFollow: number[] = [];
   habitsToAvoid: number[] = [];
 
+  customHabitName = '';
+
   durations = [7, 14, 30, 60, 90];
 
   isCustomDuration = false;
@@ -231,4 +233,18 @@ export class MyChallenge implements OnInit {
 
   }
 
+  addCustomHabit(type : number){
+    this.habitService.createCustomHabit({name: this.customHabitName, type : type}).subscribe(
+      {
+        next : (habit) =>{
+          this.habits.push(habit)
+          this.customHabitName = ''
+          this.cdr.detectChanges();
+        },
+        error : (error) => {
+        console.error('Error creating custom habit:', error);
+        } 
+      }
+    )
+  }
 }

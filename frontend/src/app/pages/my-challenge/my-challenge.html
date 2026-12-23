@@ -125,6 +125,40 @@
               </div>
             </div>
 
+            <!-- custom habit -->
+            <div class="custom-habit-section">
+
+              <h5>Add Your Own Habit</h5>
+            <div class="my-4 d-flex gap-2">
+              <input
+               #habitInput
+                type="text"
+                class="form-control"
+                placeholder="Enter your custom habit..."
+                [value]="customHabitName"
+                (input)="customHabitName = habitInput.value"
+              />
+
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  [disabled]="!customHabitName.trim()"
+                  (click)="addCustomHabit(1)">
+                  Do
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  [disabled]="!customHabitName.trim()"
+                  (click)="addCustomHabit(2)">
+                  Avoid
+                </button>
+
+              </div>
+
+            </div>
+
             <!-- Start date -->
             <div class="mb-4">
 
