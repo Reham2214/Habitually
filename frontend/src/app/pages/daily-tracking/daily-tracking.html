@@ -1,1 +1,183 @@
-<p>daily-tracking works!</p>
+<div class="container-fluid py-4">
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success"></div>
+    <p class="mt-2">Loading daily tracking...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!loading && errorMessage"
+       class="alert alert-warning">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Tracking Content -->
+  <div *ngIf="!loading && tracking && tracking.isWithinChallenge">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+      <h2 class="fw-bold">Daily tracking</h2>
+
+      <p class="text-muted">
+        {{ tracking.challengeName }}
+        · Day {{ tracking.dayNumber }} of {{ tracking.durationDays }}
+        · {{ tracking.date | date:'fullDate' }}
+      </p>
+    </div>
+
+    <!-- Habits -->
+    <div class="row g-4">
+
+      <!-- Habits to Follow -->
+      <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">Habits to follow</h5>
+
+            <div *ngFor="let habit of habitsToFollow"
+                 class="d-flex justify-content-between align-items-center
+                        border-top py-3 gap-2">
+
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-success">●</span>
+                <span>{{ habit.habitName }}</span>
+              </div>
+
+              <div class="d-flex gap-2">
+
+                <button
+                  class="btn rounded-pill"
+                  [class.btn-success]="habit.status === 1"
+                  [class.btn-outline-secondary]="habit.status !== 1"
+                  (click)="updateHabitStatus(habit, 1)">
+                  Done
+                </button>
+
+                <button
+                  class="btn rounded-pill"
+                  [class.btn-success]="habit.status === 2"
+                  [class.btn-outline-secondary]="habit.status !== 2"
+                  (click)="updateHabitStatus(habit, 2)">
+                  Not done
+                </button>
+
+              </div>
+            </div>
+
+            <p *ngIf="habitsToFollow.length === 0"
+               class="text-muted">
+              No habits to follow.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Habits to Avoid -->
+      <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+          <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">Habits to avoid</h5>
+
+            <div *ngFor="let habit of habitsToAvoid"
+                 class="d-flex justify-content-between align-items-center
+                        border-top py-3 gap-2">
+
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-danger">●</span>
+                <span>{{ habit.habitName }}</span>
+              </div>
+
+              <div class="d-flex gap-2">
+
+                <button
+                  class="btn rounded-pill"
+                  [class.btn-success]="habit.status === 1"
+                  [class.btn-outline-secondary]="habit.status !== 1"
+                  (click)="updateHabitStatus(habit, 1)">
+                  Avoided
+                </button>
+
+                <button
+                  class="btn rounded-pill"
+                  [class.btn-success]="habit.status === 2"
+                  [class.btn-outline-secondary]="habit.status !== 2"
+                  (click)="updateHabitStatus(habit, 2)">
+                  Not avoided
+                </button>
+
+              </div>
+            </div>
+
+            <p *ngIf="habitsToAvoid.length === 0"
+               class="text-muted">
+              No habits to avoid.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Overall Day Evaluation -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-3">
+          How was your day overall?
+        </h5>
+
+        <div class="d-flex flex-wrap gap-2">
+
+          <button
+            class="btn rounded-pill"
+            [class.btn-success]="tracking.evaluation === 1"
+            [class.btn-outline-success]="tracking.evaluation !== 1"
+            (click)="updateEvaluation(1)">
+            Green · Successful
+          </button>
+
+          <button
+            class="btn rounded-pill"
+            [class.btn-warning]="tracking.evaluation === 2"
+            [class.btn-outline-warning]="tracking.evaluation !== 2"
+            (click)="updateEvaluation(2)">
+            Yellow · Partial
+          </button>
+
+          <button
+            class="btn rounded-pill"
+            [class.btn-danger]="tracking.evaluation === 3"
+            [class.btn-outline-danger]="tracking.evaluation !== 3"
+            (click)="updateEvaluation(3)">
+            Red · Unsuccessful
+          </button>
+
+        </div>
+
+        <p class="text-muted mt-3 mb-0">
+          Your rating is saved to the progress calendar.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Challenge Not Active Today -->
+  <div *ngIf="!loading && tracking && !tracking.isWithinChallenge"
+       class="alert alert-info">
+    Today's date is outside your challenge period.
+  </div>
+
+</div>
