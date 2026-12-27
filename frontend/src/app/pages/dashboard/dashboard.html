@@ -1,1 +1,279 @@
-<p>dashboard works!</p>
+<div class="container-fluid py-4">
+
+  <ng-container *ngIf="dashboard as data">
+
+    <ng-container *ngIf="data.hasActiveChallenge; else noChallenge">
+
+      <!-- Page Heading -->
+      <div class="mb-4">
+        <h2 class="fw-bold text-dark">
+          Welcome to Habitually
+        </h2>
+
+        <p class="text-secondary">
+          You are doing well. Keep today's habits moving.
+        </p>
+      </div>
+
+
+      <!-- Top Dashboard Cards -->
+      <div class="row g-3 mb-4">
+
+        <!-- Active Challenge -->
+        <div class="col-lg-6">
+
+          <div class="dashboard-card h-100">
+
+            <div class="row align-items-center h-100">
+
+              <!-- Circular Progress -->
+              <div class="col-4 text-center">
+
+                <div class="progress-circle mx-auto"
+                     [style.background]="
+                     'conic-gradient(#4d8063 0% ' +
+                     data.progressPercentage +
+                     '%, #eeeade ' +
+                     data.progressPercentage +
+                     '% 100%)'">
+
+                  <div class="circle-inner">
+                    <span class="fw-bold">
+                      {{ data.progressPercentage }}%
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Challenge Information -->
+              <div class="col-8">
+
+                <small class="text-secondary">
+                  Active challenge
+                </small>
+
+                <h4 class="fw-bold mb-1">
+                  {{ data.challengeName }}
+                </h4>
+
+                <p class="text-secondary mb-3">
+                  Day {{ data.currentDay }} of
+                  {{ data.durationDays }}
+                  · {{ data.daysRemaining }} days left
+                </p>
+
+                <div class="progress mb-3">
+                  <div class="progress-bar"
+                       role="progressbar"
+                       [style.width.%]="data.progressPercentage">
+                  </div>
+                </div>
+
+                <a routerLink="/daily-tracking"
+                   class="btn btn-success rounded-pill px-4">
+                  Track today
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Today's Habits -->
+        <div class="col-lg-6">
+
+          <div class="dashboard-card h-100">
+
+            <h5 class="fw-bold mb-3">
+              Today's habits
+            </h5>
+
+            <div class="d-flex align-items-baseline gap-2 mb-2">
+
+              <h2 class="fw-bold mb-0">
+                {{ data.totalDone }}
+              </h2>
+
+              <span class="text-secondary">
+                of {{ data.totalHabits }} done
+              </span>
+
+            </div>
+
+            <div class="progress mb-3">
+
+              <div class="progress-bar"
+                   role="progressbar"
+                   [style.width.%]="
+                   data.totalHabits > 0
+                   ? (data.totalDone / data.totalHabits) * 100
+                   : 0">
+              </div>
+
+            </div>
+
+            <div class="small text-secondary">
+
+              <span class="text-success">●</span>
+
+              {{ data.buildCompleted }} of
+              {{ data.buildTotal }} positive done
+
+              <span class="mx-1">·</span>
+
+              <span class="text-danger">●</span>
+
+              {{ data.avoidCompleted }} of
+              {{ data.avoidTotal }} avoided so far
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Recent Days -->
+      <div class="dashboard-card mb-4">
+
+        <h5 class="fw-bold mb-3">
+          Recent days
+        </h5>
+
+        <div class="row g-2">
+
+          <div class="col"
+               *ngFor="let day of data.recentDays">
+
+            <div class="recent-day"
+                 [ngClass]="getDayClass(day)"
+                 [title]="getDayLabel(day)">
+
+              {{ day.dayNumber }}
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Legend -->
+        <div class="d-flex flex-wrap gap-3 mt-3 small text-secondary">
+
+          <span>
+            <span class="legend-dot green-dot"></span>
+            Green day
+          </span>
+
+          <span>
+            <span class="legend-dot yellow-dot"></span>
+            Partial
+          </span>
+
+          <span>
+            <span class="legend-dot red-dot"></span>
+            Unsuccessful
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Statistics -->
+      <div class="row g-3">
+
+        <div class="col-6 col-lg-3">
+          <div class="dashboard-card statistic-card">
+            <h2 class="fw-bold mb-0">
+              {{ data.greenDays }}
+            </h2>
+            <span class="text-secondary">
+              Green days
+            </span>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="dashboard-card statistic-card">
+            <h2 class="fw-bold mb-0">
+              {{ data.yellowDays }}
+            </h2>
+            <span class="text-secondary">
+              Yellow days
+            </span>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="dashboard-card statistic-card">
+            <h2 class="fw-bold mb-0">
+              {{ data.redDays }}
+            </h2>
+            <span class="text-secondary">
+              Red days
+            </span>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="dashboard-card statistic-card">
+            <h2 class="fw-bold mb-0">
+              {{ data.greenStreak }}
+            </h2>
+            <span class="text-secondary">
+              Day green streak
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </ng-container>
+
+
+    <!-- No Active Challenge -->
+    <ng-template #noChallenge>
+
+      <div class="dashboard-card text-center py-5">
+
+        <h3 class="fw-bold mb-3">
+          Start your journey!
+        </h3>
+
+        <p class="text-secondary">
+          You don't have an active challenge yet.
+          Create a challenge and start building better habits.
+        </p>
+
+        <a routerLink="/my-challenge"
+           class="btn btn-success rounded-pill px-4">
+          Create a challenge
+        </a>
+
+      </div>
+
+    </ng-template>
+
+  </ng-container>
+
+  <div *ngIf="isLoading"
+     class="text-center py-5 text-secondary">
+    Loading dashboard...
+    </div>
+
+    <div *ngIf="errorMessage"
+        class="text-center py-5 text-danger">
+    {{ errorMessage }}
+    </div>
+
+</div>
