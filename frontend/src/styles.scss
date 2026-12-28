@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --page-bg: #FBF8F3;
+  --navbar-bg: #F4EFE6;
+  --card-bg: #FFFFFF;
+
+  --primary-green: #4C7F5B;
+
+  --success: #4C7F5B;
+  --partial: #E6B84A;
+  --unsuccessful: #C8554B;
+
+  --text-main: #243229;
+  --text-muted: #5F6C63;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--text-main);
+}

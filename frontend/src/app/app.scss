@@ -1,34 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
 .app-container {
   min-height: 100vh;
-  background-color: #f8faf9;
+  background-color: var(--page-bg);
+  color: var(--text-main);
 }
 
-// Logo
-.logo {
-  color: #26734d;
-  font-size: 24px;
-
-  &:hover {
-    color: #1d593b;
-  }
+main {
+  min-height: calc(100vh - 60px);
+  background-color: var(--page-bg);
 }
 
-// Navigation Links
-.navbar-nav {
+.navbar-habitually {
+  background-color: var(--navbar-bg) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
 
-  .nav-link {
-    color: #647067;
-    font-size: 15px;
-    font-weight: 500;
-    transition: color 0.2s ease;
+.navbar-habitually .navbar-brand,
+.navbar-habitually .nav-link {
+  color: var(--text-main);
+}
 
-    &:hover {
-      color: #26734d;
-    }
-
-    &.active {
-      color: #26734d;
-      font-weight: 700;
-    }
-  }
+.navbar-habitually .nav-link.active {
+  color: var(--primary-green);
+  font-weight: 600;
 }
